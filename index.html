@@ -12,7 +12,7 @@ nav{display:flex;justify-content:space-between;align-items:center;color:#e1ddff;
 nav strong{font-size:25px;letter-spacing:-1px;color:white}
 header h1{font-size:26px;letter-spacing:-1px;line-height:1.2;margin:21px 0 6px}
 header span{font-size:13px;color:#d7d0ff}
-article,form{display:grid;gap:14px;background:white;padding:20px;border-radius:20px;margin:14px 0;box-shadow:0 6px 18px #24235e09;border:1px solid #e8e7f3;overflow-wrap:anywhere}
+article,form{display:grid;gap:14px;background:white;padding:20px;border-radius:20px;margin:14px 0;box-shadow:0 6px 18px #24235e09;border:1px solid #e8e7f3;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
 article:empty{display:none}
 small{font-weight:700;color:#5544cd;text-transform:uppercase;letter-spacing:.08em}
 code{display:block;font-size:13px;background:#eef0fa;padding:12px;border-radius:10px}
@@ -30,6 +30,7 @@ svg{width:21px;height:21px;vertical-align:-4px;margin-right:8px;color:#624ae4}
 p{white-space:pre-wrap}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:3px solid #5a45db;outline-offset:3px}
+@media (max-width:420px){input::file-selector-button{display:block;margin:0 0 10px}}
 </style>
 <header><nav><strong>dmt <span>/ mobile</span></strong> Powered by IPTO</nav>
 <h1>Send to desktop</h1>

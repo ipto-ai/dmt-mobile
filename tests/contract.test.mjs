@@ -161,3 +161,12 @@ test("keyboard focus stays visible on every control", () => {
     }
   }
 });
+
+test("long file names cannot widen narrow screens", () => {
+  const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
+  const rule = (selector) => css.match(new RegExp(`(?:^|\\n)${selector}\\{([^}]*)\\}`))[1];
+  assert.match(rule("article,form"), /grid-template-columns:minmax\(0,1fr\)/);
+  const controls = rule("button,input,textarea");
+  for (const decl of ["max-width:100%", "min-width:0", "width:100%"]) assert.ok(controls.includes(decl), decl);
+  assert.match(css, /@media \(max-width:420px\)\{input::file-selector-button\{display:block;/);
+});
