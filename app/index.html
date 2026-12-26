@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#332390" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./192.png" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>DMT Mobile · IPTO</title>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <img src="./mark.svg" alt="" width="38" height="38" />
+        <strong>dmt <span>mobile</span></strong>
+        <small id="ready">On device</small>
+      </div>
+    </header>
+    <main>
+      <section>
+        <div class="line">
+          <h1>My workspace</h1>
+          <button id="clear" class="quiet">Clear</button>
+        </div>
+        <p>Check a file or write a note. Your data stays on this device.</p>
+        <div class="switch">
+          <button id="fileMode" aria-pressed="true">File</button>
+          <button id="noteMode" aria-pressed="false">Note</button>
+        </div>
+        <div id="files">
+          <label for="file">Choose a file · up to 64 MiB</label>
+          <input id="file" type="file" />
+          <button id="sample" class="quiet">Try a sample CSV →</button>
+        </div>
+        <div id="notes" hidden>
+          <label for="note">Private note</label>
+          <textarea
+            id="note"
+            rows="4"
+            maxlength="32000"
+            autocomplete="off"
+            placeholder="Write a note you have permission to use"
+          ></textarea>
+          <button id="prepare">Check note</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section id="result" hidden>
+        <div class="line">
+          <h2 id="name"></h2>
+          <span id="size"></span>
+        </div>
+        <div id="table" hidden>
+          <div class="summary">
+            <strong id="score"></strong>
+            <div>
+              Quality score
+              <p id="shape"></p>
+            </div>
+          </div>
+          <div class="metrics">
+            <div><strong id="missing"></strong>Missing</div>
+            <div><strong id="duplicates"></strong>Duplicate</div>
+            <div><strong id="irregular"></strong>Uneven</div>
+          </div>
+          <p>Measures table structure, not accuracy or consent.</p>
+        </div>
+        <p id="unscored"></p>
+        <details>
+          <summary>SHA-256 fingerprint</summary>
+          <code id="hash"></code>
+        </details>
+        <button id="save" class="secondary" hidden>Save a copy</button>
+        <details id="verify">
+          <summary>Verify delivery</summary>
+          <label for="listing">Select a DMT offer (.json)</label>
+          <input type="file" id="listing" accept=".json,application/json" />
+          <p id="verdict" role="status"></p>
+        </details>
+        <details id="create">
+          <summary>Draft an offer</summary>
+          <form id="draft" autocomplete="off">
+            <label
+              >Public title<input id="title" maxlength="100" required
+            /></label>
+            <label>License<select id="license"></select></label>
+            <label
+              >Price in USD<input
+                id="price"
+                inputmode="decimal"
+                placeholder="12.00"
+                required
+            /></label>
+            <label
+              >Seller contact<input id="contact" maxlength="160" required
+            /></label>
+            <label
+              >Usage and delivery terms<textarea
+                id="terms"
+                rows="3"
+                maxlength="800"
+                required
+              ></textarea>
+            </label>
+            <p>
+              The JSON includes these fields, fingerprint, byte count and table
+              size and score. It excludes the file and its name. A draft grants
+              no access.
+            </p>
+            <label class="check"
+              ><input id="consent" type="checkbox" required />I have permission
+              to offer this data and include these details.</label
+            >
+            <button>Save draft JSON</button>
+            <p id="draftStatus" role="status"></p>
+          </form>
+        </details>
+      </section>
+      <footer>
+        <details>
+          <summary>Install &amp; use offline</summary>
+          <p>
+            Open this page online in Safari or Chrome. Choose Share or the
+            browser menu, then Add to Home Screen or Install app. Open the
+            installed app online once and wait for “Offline ready”.
+          </p>
+          <p>
+            Only app files are cached. Save your work before reloading or
+            closing. Clear removes the current selection and form entries, not
+            saved downloads.
+          </p>
+        </details>
+        <details>
+          <summary>Send to my desktop</summary>
+          <p>
+            Save your note first. Start a Mobile session in DMT desktop and scan
+            its private QR code with your camera. Choose the original file or
+            saved note and approve it on desktop. Use Tailscale or a trusted
+            LAN. LAN HTTP is unencrypted.
+          </p>
+        </details>
+        <p>Powered by IPTO · 0.2.0 alpha</p>
+      </footer>
+    </main>
+  </body>
+</html>

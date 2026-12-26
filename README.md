@@ -1,10 +1,24 @@
 <div align="center">
   <img src="mark.svg" width="76" alt="">
   <h1>dmt-mobile</h1>
-  <p><strong>Bring data from your phone into the IPTO data network, starting with your own desktop.</strong></p>
-  <p>Created by <a href="https://www.ipto.ai">IPTO</a> · Browser companion · Alpha · <a href="LICENSE">MIT</a></p>
+  <p><strong>Check files, write notes and verify DMT offers on your phone, even offline.</strong></p>
+  <p>Created by <a href="https://www.ipto.ai">IPTO</a> · Installable web app · Alpha · <a href="LICENSE">MIT</a></p>
   <p><a href="#send-your-first-item">Get started</a> · <a href="https://github.com/ipto-ai/dmt">Desktop</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ipto-ai/dmt-mobile/releases">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
+
+<img align="right" src="standalone.png" alt="DMT Mobile offline with the synthetic CSV quality score of 89" width="225">
+
+## Use your phone on its own
+
+1. Open [DMT Mobile](https://ipto-ai.github.io/dmt-mobile/) over HTTPS. No account or desktop is required. In iPhone Safari choose **Share → Add to Home Screen**. In Android Chrome use **Install app** or **Add to Home screen**.
+2. Open the installed app online once. Wait for **Offline ready** and try the sample CSV in airplane mode. Expect **89/100** with one duplicate and one missing cell.
+3. Choose a file up to 64 MiB or write a note and tap **Check note**. Use **Save a copy** to keep a note or sample file. UTF-8 CSVs up to 8 MiB receive a structural score.
+4. **Verify delivery** compares the current item with a DMT v1 offer JSON from [desktop](https://github.com/ipto-ai/dmt) or [Rust CLI](https://github.com/ipto-ai/dmt-cli). A matching fingerprint does not prove ownership or permission.
+5. **Draft an offer** creates a local JSON download for review. It includes your contact, terms and file fingerprint. No sale, upload or access grant happens here.
+
+Only the application and synthetic sample are cached for offline use. Selected data stays in memory. Save your work before closing, reloading or selecting another item. Downloaded files remain on the device after **Clear**. Browser storage eviction can require another online launch. The web host receives standard requests for static files.
+
+<br clear="right">
 
 <img align="right" src="screenshot.png" alt="dmt-mobile phone screen with a file picker and a separate message form" width="230">
 
@@ -50,9 +64,13 @@ The [IPTO data network](https://www.ipto.ai) connects data contributors with peo
 
 ## Roadmap: selling personal data from your phone
 
-Our [mobile seller roadmap](PERSONAL-DATA.md) starts with a simple example: license weekly spending totals while keeping receipts private. Planned work includes selective collection, redaction, buyer-specific terms, fee previews, desktop approval, sandbox payments and withdrawal. These are future capabilities. The current companion handles selected uploads and offer viewing only.
+Our [mobile seller roadmap](PERSONAL-DATA.md) starts with a simple example: license weekly spending totals while keeping receipts private. Planned work includes selective collection, redaction, buyer-specific terms, fee previews, desktop approval, sandbox payments and withdrawal. Standalone drafts do not implement these workflows.
 
 ## Build with us
+
+The standalone [app](app/) bundles the published DMT profiling library with no CDN dependencies. With Node 24, run `npm ci`, `npm test` and `npm run build`. Serve only `dist/` on HTTPS or localhost. For example, run `python -m http.server 8000 --bind 127.0.0.1 --directory dist` and open `http://localhost:8000/`. Opening files via `file://` will not enable offline use.
+
+For cross-app tests, check out `dmt`, `dmt-cli` and `dmt-mobile` as siblings. In `dmt` run `npm ci` and `npm run build:web`. In `dmt-cli` run `cargo build --locked`. Then in `dmt-mobile`, with Chrome installed, run `npm run test:integration`. Set `DMT_DESKTOP` or `DMT_CLI` for alternate checkout paths. The [integration workflow](.github/workflows/integration.yml) records the tested revisions.
 
 The companion is a small [HTML template](index.html). Preview it locally for layout work. Transfers need the desktop server. Its Rust handler inserts one optional offer at `<!--OFFER-->` and accepts `file` or `message` as multipart form data at the session URL.
 

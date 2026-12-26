@@ -1,6 +1,10 @@
 # dmt-mobile changelog
 
-## Unreleased
+## 0.2.0-alpha.1
+
+- Install a standalone, offline-capable web app with local file profiling, notes, DMT v1 offer drafts and delivery verification.
+- Exercise mobile, desktop, CLI and MCP together before deployment. Keep the paired upload template script-free.
+- Improve paired-page labels, keyboard focus, privacy guidance and small-screen layout.
 
 - Add [SOURCES.md](SOURCES.md), a draft guide to what iOS and Android browsers can supply, with a fabricated four-week CSV for trying the picker.
 

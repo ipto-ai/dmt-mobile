@@ -1,0 +1,60 @@
+name: DMT interoperability
+on:
+  workflow_call:
+    inputs:
+      mobile_ref:
+        type: string
+        required: true
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  round-trip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          repository: ipto-ai/dmt-mobile
+          ref: ${{ inputs.mobile_ref || github.sha }}
+          path: dmt-mobile
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ipto-ai/dmt
+          ref: ${{ github.repository == 'ipto-ai/dmt' && github.sha || '959e6d62564a336b47806bf7b46ae9fed31d3eb1' }}
+          path: dmt
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: ipto-ai/dmt-cli
+          ref: ${{ github.repository == 'ipto-ai/dmt-cli' && github.sha || '0a9220945e1ba4ba0857e0e23dded0e39d1112c3' }}
+          path: dmt-cli
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Test the desktop profile and build the webview
+        working-directory: dmt
+        run: |
+          npm ci
+          npm test
+          npm run build:web
+      - name: Build the agent CLI and exercise its MCP server
+        working-directory: dmt-cli
+        run: |
+          cargo test --locked
+          cargo build --locked
+          node tests/mcp.mjs
+      - name: Check both mobile modes and exchange deliveries offline
+        working-directory: dmt-mobile
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm run test:integration
+      - uses: actions/upload-pages-artifact@v3
+        if: github.repository == 'ipto-ai/dmt-mobile' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: dmt-mobile/dist
