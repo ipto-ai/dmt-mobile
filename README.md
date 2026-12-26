@@ -2,7 +2,7 @@
   <img src="mark.svg" width="76" alt="">
   <h1>dmt-mobile</h1>
   <p><strong>Check files, write notes and verify DMT offers on your phone, even offline.</strong></p>
-  <p>Created by <a href="https://www.ipto.ai">IPTO</a> · Installable web app · Alpha · <a href="LICENSE">MIT</a></p>
+  <p>Powered by <a href="https://www.ipto.ai">IPTO</a> · Alpha · <a href="LICENSE">MIT</a></p>
   <p><a href="#send-your-first-item">Get started</a> · <a href="https://github.com/ipto-ai/dmt">Desktop</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ipto-ai/dmt-mobile/releases">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
@@ -17,6 +17,8 @@
 5. **Draft an offer** creates a local JSON download for review. It includes your contact, terms and file fingerprint. No sale, upload or access grant happens here.
 
 Only the application and synthetic sample are cached for offline use. Selected data stays in memory. Save your work before closing, reloading or selecting another item. Downloaded files remain on the device after **Clear**. Browser storage eviction can require another online launch. The web host receives standard requests for static files.
+
+If you have permission to train on a labeled dataset, keep the original file and its offer together. In [RL-studio](https://github.com/ipto-ai/RL-studio), choose **Import data → Verify a DMT delivery** and select both files. Remove identifiers before creating the offer.
 
 <br clear="right">
 
