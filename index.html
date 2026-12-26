@@ -35,6 +35,9 @@ p{white-space:pre-wrap}
 :focus:not(:focus-visible){outline:none}
 :focus-visible{outline:3px solid #5a45db;outline-offset:3px}
 @media (max-width:420px){input::file-selector-button{display:block;margin:0 0 10px}}
+details{font-size:13px;color:#4a4d69;background:#f6f5ff;border-radius:10px;padding:10px 12px}
+summary{font-weight:650;color:#4f3bc6}
+details p{margin:8px 0 0;white-space:normal}
 </style>
 <header><nav><strong>dmt <span>/ mobile</span></strong> Powered by IPTO</nav>
 <h1>Send to desktop</h1>
@@ -42,12 +45,14 @@ p{white-space:pre-wrap}
 <form method="post" enctype="multipart/form-data">
 <strong><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 19 5-5 3 3 5-6 4 5"/></svg><label for="file">Photos, videos &amp; files</label> <span id="file-size">Up to 64 MiB</span></strong>
 <input type="file" name="file" id="file" aria-describedby="file-size" required>
+<details><summary>Check metadata and other people before sending</summary><p>Photos and videos can carry location, time and device details. Screenshots can show other people's faces, names or messages. Crop or remove them, or ask first. Nothing is sent until you tap the button; to back out, leave this page.</p></details>
 <button>Send file to desktop</button>
 </form>
 <form method="post" enctype="multipart/form-data">
 <label for="note"><strong><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H8l-5 3zM7 9h10M7 13h6"/></svg>Message or note</strong></label>
 <span class="hint" id="note-hint">Only paste text you have permission to share.</span>
 <textarea name="message" id="note" aria-describedby="note-hint" rows="3" maxlength="32000" required placeholder="e.g. Shopping list for Saturday"></textarea>
+<details><summary>Is this only your information?</summary><p>A personal note such as "Buy milk, renew bike lock" is yours to send. A copied group chat such as "Sam: I'm at 12 Elm Street" also holds Sam's words and address, so remove those lines or ask Sam first. Nothing is sent until you tap the button; to back out, leave this page.</p></details>
 <button>Send message</button>
 </form>
 <article>

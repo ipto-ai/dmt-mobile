@@ -232,3 +232,17 @@ test("long offers wrap inside the card and the digest stays selectable", () => {
   assert.ok(viewport.includes("width=device-width"));
   assert.ok(viewport.includes("initial-scale=1"));
 });
+
+test("each form explains metadata and bystander consent before sending", () => {
+  const forms = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/gi);
+  for (const form of forms) {
+    const hint = form.match(/<details>[\s\S]*?<\/details>/i);
+    assert.ok(hint, "form has a selection-time hint");
+    assert.ok(form.indexOf(hint[0]) < form.indexOf("<button"), "hint precedes the send button");
+    assert.doesNotMatch(hint[0], /<(?:input|textarea|button|a)\b|\bname=/i);
+    assert.match(hint[0], /back out/i);
+  }
+  assert.match(forms[0], /<details>[\s\S]*location[\s\S]*other people/i);
+  assert.match(forms[1], /<details>[\s\S]*personal note[\s\S]*group chat/i);
+  assert.match(html, /<footer>[\s\S]*LAN HTTP is unencrypted/);
+});
