@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>dmt-mobile</title>
 <style>
 *{box-sizing:border-box}
 body{font:15px/1.5 system-ui;background:#f5f6fc;color:#1d203b;max-width:550px;margin:auto;padding:0 18px 25px}
 header{background:radial-gradient(ellipse at 100% 120%,#9271ff,transparent 72%),linear-gradient(110deg,#201e50,#423196);color:white;padding:24px 24px 52px;margin:0 -18px -36px;border-radius:0 0 28px 28px}
+@supports (padding:max(0px,env(safe-area-inset-top,0px))){
+body{padding:0 max(18px,env(safe-area-inset-right,0px)) max(25px,env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+header{padding:calc(24px + env(safe-area-inset-top,0px)) calc(6px + max(18px,env(safe-area-inset-right,0px))) 52px calc(6px + max(18px,env(safe-area-inset-left,0px)));margin:0 calc(-1*max(18px,env(safe-area-inset-right,0px))) -36px calc(-1*max(18px,env(safe-area-inset-left,0px)))}
+}
 nav{display:flex;justify-content:space-between;align-items:center;color:#e1ddff;font-size:12px}
 nav strong{font-size:25px;letter-spacing:-1px;color:white}
 header h1{font-size:26px;letter-spacing:-1px;line-height:1.2;margin:21px 0 6px}
