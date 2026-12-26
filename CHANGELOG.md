@@ -1,5 +1,9 @@
 # dmt-mobile changelog
 
+## Unreleased
+
+- Add [SOURCES.md](SOURCES.md), a draft guide to what iOS and Android browsers can supply, with a fabricated four-week CSV for trying the picker.
+
 ## 0.1.0-alpha.1 · 2026-12-26
 
 First browser companion for [dmt 2.0.0-alpha.1](https://github.com/ipto-ai/dmt).
