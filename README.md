@@ -2,7 +2,7 @@
   <img src="mark.svg" width="76" alt="">
   <h1>dmt-mobile</h1>
   <p><strong>Bring data from your phone into the IPTO data network, starting with your own desktop.</strong></p>
-  <p>Powered by <a href="https://www.ipto.ai">IPTO</a> · Browser companion · Alpha · <a href="LICENSE">MIT</a></p>
+  <p>Created by <a href="https://www.ipto.ai">IPTO</a> · Browser companion · Alpha · <a href="LICENSE">MIT</a></p>
   <p><a href="#send-your-first-item">Get started</a> · <a href="https://github.com/ipto-ai/dmt">Desktop</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ipto-ai/dmt-mobile/releases">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
@@ -66,4 +66,4 @@ To test a change end to end, copy `index.html` into the desktop checkout as `src
 cargo test --manifest-path src-tauri/Cargo.toml phone_browser_transfer -- --ignored
 ```
 
-See the [roadmap](ROADMAP.md), [good first issues](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22) and [contribution guide](CONTRIBUTING.md). The MIT license covers the code. Contributors retain their own data rights.
+See the [roadmap](ROADMAP.md), [good first issues](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aopen+label%3A%22good+first+issue%22), [contribution guide](CONTRIBUTING.md) and [maintainers](MAINTAINERS.md). The MIT license covers the code. Contributors retain their own data rights.
