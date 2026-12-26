@@ -135,3 +135,19 @@ test("file picker keeps a visible label and size hint as its name and descriptio
   assert.ok(hint, "size hint element must exist");
   assert.match(hint[1], /\b64 MiB\b/);
 });
+
+test("note field keeps a visible label and hint after typing", () => {
+  const textarea = html.match(/<textarea\b[^>]*>/i)[0];
+  const id = textarea.match(/\bid="([^"]+)"/)?.[1];
+  assert.ok(id, "textarea needs an id for its label");
+  const label = html.match(new RegExp(`<label\\b[^>]*\\bfor="${id}"[^>]*>([\\s\\S]*?)<\\/label>`, "i"));
+  assert.ok(label, "textarea needs an associated <label>");
+  assert.match(label[1].replace(/<[^>]+>/g, ""), /\S/, "label needs visible text");
+  const hintId = textarea.match(/\baria-describedby="([^"]+)"/)?.[1];
+  assert.ok(hintId, "textarea needs a persistent description");
+  const hint = html.match(new RegExp(`<[a-z]+\\b[^>]*\\bid="${hintId}"[^>]*>([^<]*)<`, "i"));
+  assert.ok(hint, "description element must exist");
+  assert.match(hint[1], /permission/i, "consent hint must not live only in the placeholder");
+  const placeholder = textarea.match(/\bplaceholder="([^"]*)"/)?.[1] ?? "";
+  assert.doesNotMatch(placeholder, /permission/i);
+});
