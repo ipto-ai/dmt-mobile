@@ -4,19 +4,119 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
+// Parse a tag's attributes into a Map so checks do not depend on attribute
+// order, quoting style or spacing. Names are lower-cased; values are kept.
+function attributes(tag) {
+  const attrs = new Map();
+  const body = tag.replace(/^<[a-z][\w-]*/i, "").replace(/\/?>$/, "");
+  const re = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+  for (const [, name, dq, sq, bare] of body.matchAll(re)) {
+    const key = name.toLowerCase();
+    if (!attrs.has(key)) attrs.set(key, dq ?? sq ?? bare ?? "");
+  }
+  return attrs;
+}
+
+function tags(source, name) {
+  const re = new RegExp(`<${name}\\b(?:"[^"]*"|'[^']*'|[^'">])*>`, "gi");
+  return [...source.matchAll(re)].map(([tag]) => attributes(tag));
+}
+
+function forms(source) {
+  return [...source.matchAll(/(<form\b(?:"[^"]*"|'[^']*'|[^'">])*>)([\s\S]*?)<\/form>/gi)].map(
+    ([, open, inner]) => ({ attrs: attributes(open), inner }),
+  );
+}
+
+// Returns a list of contract violations; an empty list means the template is valid.
+function contractProblems(source) {
+  const problems = [];
+  const found = forms(source);
+  if (found.length !== 2) return [`expected 2 forms, found ${found.length}`];
+
+  found.forEach(({ attrs }, i) => {
+    if (attrs.get("method")?.toLowerCase() !== "post") problems.push(`form ${i}: method must be post`);
+    if (attrs.get("enctype")?.toLowerCase() !== "multipart/form-data") {
+      problems.push(`form ${i}: enctype must be multipart/form-data`);
+    }
+    // Same-session target: no action (or formaction on a button) may redirect the post.
+    if (attrs.has("action")) problems.push(`form ${i}: action must be absent to post to the session URL`);
+    for (const el of [...tags(found[i].inner, "button"), ...tags(found[i].inner, "input")]) {
+      if (el.has("formaction")) problems.push(`form ${i}: formaction must be absent`);
+    }
+  });
+
+  const file = tags(found[0].inner, "input").find((a) => a.get("name") === "file");
+  if (!file) problems.push('form 0: missing field name="file"');
+  else if (file.get("type")?.toLowerCase() !== "file") problems.push('form 0: field "file" must be type="file"');
+
+  if (!tags(found[1].inner, "textarea").some((a) => a.get("name") === "message")) {
+    problems.push('form 1: missing textarea name="message"');
+  }
+  return problems;
+}
+
 test("desktop can insert one escaped offer", () => {
   assert.equal(html.split("<!--OFFER-->").length, 2);
 });
 
 test("uploads and notes post to the current session URL", () => {
-  const forms = html.match(/<form\b[^>]*>[\s\S]*?<\/form>/gi);
-  assert.equal(forms.length, 2);
-  for (const form of forms) {
-    assert.match(form, /method="post"/i);
-    assert.match(form, /enctype="multipart\/form-data"/i);
-    assert.doesNotMatch(form, /\baction=/i);
-  }
-  assert.match(forms[0], /type="file" name="file"/);
-  assert.match(forms[1], /textarea name="message"/);
+  assert.deepEqual(contractProblems(html), []);
   assert.doesNotMatch(html, /<script|<base|(?:src|href)="https?:/i);
+});
+
+// Synthetic fixture mirroring the two forms in index.html.
+const fixture = `
+<form method="post" enctype="multipart/form-data">
+<input type="file" name="file" required>
+<button>Send file to desktop</button>
+</form>
+<form method="post" enctype="multipart/form-data">
+<textarea name="message" rows="3" required></textarea>
+<button>Send message</button>
+</form>`;
+
+test("fixture satisfies the contract", () => {
+  assert.deepEqual(contractProblems(fixture), []);
+});
+
+test("harmless attribute reorder and quoting changes still pass", () => {
+  const reordered = fixture
+    .replaceAll('<form method="post" enctype="multipart/form-data">', "<form\n  enctype='multipart/form-data'\n  METHOD=POST>")
+    .replace('<input type="file" name="file" required>', '<input required name="file"  type="file">')
+    .replace('<textarea name="message" rows="3" required>', '<textarea required rows="3" name="message">');
+  assert.notEqual(reordered, fixture);
+  assert.deepEqual(contractProblems(reordered), []);
+});
+
+test("missing or renamed multipart fields fail", () => {
+  const cases = {
+    "missing file field": fixture.replace(/<input[^>]*>/, ""),
+    "renamed file field": fixture.replace('name="file"', 'name="upload"'),
+    "file field not a file input": fixture.replace('type="file"', 'type="text"'),
+    "missing message field": fixture.replace(/<textarea[^>]*><\/textarea>/, ""),
+    "renamed message field": fixture.replace('name="message"', 'name="note"'),
+    "message field not a textarea": fixture.replace(/<textarea[^>]*><\/textarea>/, '<input name="message">'),
+  };
+  for (const [label, source] of Object.entries(cases)) {
+    assert.notEqual(source, fixture, label);
+    assert.notDeepEqual(contractProblems(source), [], label);
+  }
+});
+
+test("wrong method, encoding or target fail", () => {
+  const cases = {
+    "get method": fixture.replace('method="post"', 'method="get"'),
+    "missing method": fixture.replace(' method="post"', ""),
+    "urlencoded": fixture.replace('enctype="multipart/form-data"', 'enctype="application/x-www-form-urlencoded"'),
+    "missing enctype": fixture.replace(' enctype="multipart/form-data"', ""),
+    "action elsewhere": fixture.replace("<form ", '<form action="https://example.invalid/collect" '),
+    "empty action": fixture.replace("<form ", '<form action="" '),
+    "button formaction": fixture.replace("<button>", '<button formaction="/other">'),
+    "extra form": `${fixture}<form method="post" enctype="multipart/form-data"></form>`,
+  };
+  for (const [label, source] of Object.entries(cases)) {
+    assert.notEqual(source, fixture, label);
+    assert.notDeepEqual(contractProblems(source), [], label);
+  }
 });
