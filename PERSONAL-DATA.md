@@ -26,7 +26,7 @@ Imagine keeping a diary of household purchases. A researcher wants weekly spendi
 
 ## Mobile work packages
 
-Browse [all mobile seller tickets](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aissue+label%3A%22personal+data%22). Start with [source compatibility](https://github.com/ipto-ai/dmt-mobile/issues/21) or [the consent walkthrough](https://github.com/ipto-ai/dmt-mobile/issues/34). For the first end-to-end demonstration, follow [the fictional diary scenario](https://github.com/ipto-ai/dmt-mobile/issues/44).
+Browse [all mobile seller tickets](https://github.com/ipto-ai/dmt-mobile/issues?q=is%3Aissue+label%3A%22personal+data%22). Start with [source compatibility](https://github.com/ipto-ai/dmt-mobile/issues/21) or [the consent walkthrough](https://github.com/ipto-ai/dmt-mobile/issues/34) ([draft](CONSENT.md)). For the first end-to-end demonstration, follow [the fictional diary scenario](https://github.com/ipto-ai/dmt-mobile/issues/44).
 
 | Phase | Mobile issues | Desktop dependencies |
 | --- | --- | --- |
