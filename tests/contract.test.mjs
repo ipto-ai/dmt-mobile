@@ -120,3 +120,18 @@ test("wrong method, encoding or target fail", () => {
     assert.notDeepEqual(contractProblems(source), [], label);
   }
 });
+
+test("file picker keeps a visible label and size hint as its name and description", () => {
+  const input = html.match(/<input\b[^>]*type="file"[^>]*>/i)[0];
+  const id = input.match(/\bid="([^"]+)"/)?.[1];
+  assert.ok(id, "file input needs an id for its label");
+  assert.doesNotMatch(input, /\baria-label(?:ledby)?=/i, "name must come from the visible label");
+  const label = html.match(new RegExp(`<label\\b[^>]*\\bfor="${id}"[^>]*>([\\s\\S]*?)<\\/label>`, "i"));
+  assert.ok(label, "file input needs an associated <label>");
+  assert.equal(label[1].replace(/<[^>]+>/g, "").trim(), "Photos, videos &amp; files");
+  const hintId = input.match(/\baria-describedby="([^"]+)"/)?.[1];
+  assert.ok(hintId, "file input needs the size hint as its description");
+  const hint = html.match(new RegExp(`<[a-z]+\\b[^>]*\\bid="${hintId}"[^>]*>([^<]*)<`, "i"));
+  assert.ok(hint, "size hint element must exist");
+  assert.match(hint[1], /\b64 MiB\b/);
+});
