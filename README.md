@@ -24,6 +24,14 @@ If you have permission to train on a labeled dataset, keep the original file and
 
 <br clear="right">
 
+## Field exercise from The Data Merchants
+
+An invoice reminder has a new reference number. What would convince you the supplier has already been paid? [Chapter 9 of *The Data Merchants*](https://github.com/ipto-ai/the-data-merchants#try-chapter-9-with-the-tools) follows an accountant's example from the contributor to the lab.
+
+1. In [DMT Mobile](https://ipto-ai.github.io/dmt-mobile/), write a fictional note: “Same shipment, original payment cleared Friday, no new charges.” Choose **Check note**, then **Save a copy**. Leave real invoices and customer details out.
+2. Keep the note separate from the [finance exercise](https://github.com/ipto-ai/RL-studio/blob/v0.1.0-alpha.2/examples/finance.csv). A reviewer can use the explanation to check the answer without giving it to the policy.
+3. To check delivery on the phone, select the original CSV and use **Verify delivery** with its matching [desktop offer](https://github.com/ipto-ai/dmt#prepare-the-delivery-from-the-data-merchants). A changed file needs a fresh review. In paired mode the desktop owner approves each transfer.
+
 <img align="right" src="screenshot.png" alt="dmt-mobile phone screen with a file picker and a separate message form" width="230">
 
 ## From the field to your library
