@@ -8,6 +8,8 @@
 
 [Release plan](RELEASES.md) · Related resources: [AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme)
 
+[Shared IPTO roadmap](https://github.com/ipto-ai/.github/blob/main/ROADMAP.md#one-delivery-across-11-projects) · [Try the offline receipt check on a phone](https://github.com/ipto-ai/dmt-mobile/issues/65)
+
 <img align="right" src="standalone.png" alt="DMT Mobile offline with the synthetic CSV quality score of 89" width="225">
 
 ## Use your phone on its own
