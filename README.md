@@ -6,6 +6,8 @@
   <p><a href="#send-your-first-item">Get started</a> · <a href="https://github.com/ipto-ai/dmt">Desktop</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ipto-ai/dmt-mobile/releases">Releases</a> · <a href="CONTRIBUTING.md">Contribute</a></p>
 </div>
 
+[Release plan](RELEASES.md) · Related resources: [AI Data Provenance](https://github.com/ipto-ai/awesome-ai-data-provenance#readme)
+
 <img align="right" src="standalone.png" alt="DMT Mobile offline with the synthetic CSV quality score of 89" width="225">
 
 ## Use your phone on its own
