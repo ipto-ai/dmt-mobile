@@ -6,7 +6,7 @@
 
 The web archives include CSV findings and a local contribution preview. Connected supplier API rollout is pending.
 
-### Outstanding [phone checks](https://github.com/ipto-ai/dmt-mobile/milestone/1)
+### Outstanding phone checks for [v0.2.0-alpha.2](https://github.com/ipto-ai/dmt-mobile/milestone/1)
 
 Record clean installation, offline verification and keyboard behavior on iPhone Safari and Android Chrome. Keep device evidence free of personal data.
 
