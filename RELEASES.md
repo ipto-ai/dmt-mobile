@@ -2,9 +2,11 @@
 
 [Changelog](CHANGELOG.md) · [Published releases](https://github.com/ipto-ai/dmt-mobile/releases) · [All IPTO projects](https://github.com/ipto-ai/.github/blob/main/RELEASES.md)
 
-These are proposed versions. The linked milestones track scope. Dates depend on the checks below.
+## [v0.2.0-alpha.2](https://github.com/ipto-ai/dmt-mobile/releases/tag/v0.2.0-alpha.2) — 2026-12-29 · Prerelease
 
-## [v0.2.0-alpha.2](https://github.com/ipto-ai/dmt-mobile/milestone/1) — Check real phones
+The web archives include CSV findings and a local contribution preview. Connected supplier API rollout is pending.
+
+### Outstanding [phone checks](https://github.com/ipto-ai/dmt-mobile/milestone/1)
 
 Record clean installation, offline verification and keyboard behavior on iPhone Safari and Android Chrome. Keep device evidence free of personal data.
 

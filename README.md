@@ -14,6 +14,8 @@
 
 ## Use your phone on its own
 
+[Download v0.2.0-alpha.2](https://github.com/ipto-ai/dmt-mobile/releases/tag/v0.2.0-alpha.2) for self-hosting. Check the archive against `SHA256SUMS` and serve the extracted files over HTTPS. The hosted app follows tested commits on `main`.
+
 1. Open [DMT Mobile](https://ipto-ai.github.io/dmt-mobile/) over HTTPS. No account or desktop is required. In iPhone Safari choose **Share → Add to Home Screen**. In Android Chrome use **Install app** or **Add to Home screen**.
 2. Open the installed app online once. Wait for **Offline ready** and try the sample CSV in airplane mode. Expect **89/100** with one duplicate and one missing cell.
 3. Choose a file up to 64 MiB or write a note and tap **Check note**. Use **Save a copy** to keep a note or sample file. UTF-8 CSVs up to 8 MiB receive a structural score and a list of values worth checking. The made-up stones file scores 100/100 with two stones that are 0 mm deep.
@@ -27,6 +29,8 @@ If you have permission to train on a labeled dataset, keep the original file and
 <br clear="right">
 
 ## Optional IPTO Network contribution
+
+Local preview works now. Connected supplier API rollout is pending. The website steps below describe the intended flow once enabled.
 
 Open **IPTO Network · optional** in the standalone app. **Open supplier site without metadata** opens `https://network.ipto.ai/contribute` in your browser. Sign in there or use your supplier invite. If you need access, ask your organization for an invite. The app never receives your credentials or saves an account connection.
 
