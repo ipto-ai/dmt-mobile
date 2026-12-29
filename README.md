@@ -16,7 +16,7 @@
 
 1. Open [DMT Mobile](https://ipto-ai.github.io/dmt-mobile/) over HTTPS. No account or desktop is required. In iPhone Safari choose **Share → Add to Home Screen**. In Android Chrome use **Install app** or **Add to Home screen**.
 2. Open the installed app online once. Wait for **Offline ready** and try the sample CSV in airplane mode. Expect **89/100** with one duplicate and one missing cell.
-3. Choose a file up to 64 MiB or write a note and tap **Check note**. Use **Save a copy** to keep a note or sample file. UTF-8 CSVs up to 8 MiB receive a structural score.
+3. Choose a file up to 64 MiB or write a note and tap **Check note**. Use **Save a copy** to keep a note or sample file. UTF-8 CSVs up to 8 MiB receive a structural score and a list of values worth checking. The made-up stones file scores 100/100 with two stones that are 0 mm deep.
 4. **Verify delivery** compares the current item with a DMT v1 offer JSON from [desktop](https://github.com/ipto-ai/dmt) or [Rust CLI](https://github.com/ipto-ai/dmt-cli). A matching fingerprint does not prove ownership or permission.
 5. **Draft an offer** creates a local JSON download for review. It includes your contact, terms and file fingerprint. No sale, upload or access grant happens here.
 

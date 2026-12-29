@@ -16,7 +16,31 @@
     <link rel="apple-touch-icon" href="./192.png" />
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
-    <title>DMT Mobile · IPTO</title>
+    <title>dmt: check a dataset in your browser · IPTO</title>
+    <meta
+      name="description"
+      content="Check a CSV for gaps, repeated rows and odd values before you share it. It runs on your device, with no account. Free and open source."
+    />
+    <link rel="canonical" href="https://ipto-ai.github.io/dmt-mobile/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="dmt by IPTO" />
+    <meta property="og:title" content="Check a dataset before you share it" />
+    <meta
+      property="og:description"
+      content="Find gaps, repeated rows and odd values in a CSV. It runs on your device, with no account."
+    />
+    <meta property="og:url" content="https://ipto-ai.github.io/dmt-mobile/" />
+    <meta
+      property="og:image"
+      content="https://ipto-ai.github.io/dmt-mobile/preview.png"
+    />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta
+      property="og:image:alt"
+      content="dmt by IPTO: a file scores 100/100, and two stones in it are 0 mm deep"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script defer src="./app.js"></script>
   </head>
   <body>
@@ -42,6 +66,9 @@
           <label for="file">Choose a file · up to 64 MiB</label>
           <input id="file" type="file" />
           <button id="sample" class="quiet">Try a sample CSV →</button>
+          <button id="stones" class="quiet">
+            Try one that scores 100 but is wrong →
+          </button>
         </div>
         <div id="notes" hidden>
           <label for="note">Private note</label>
@@ -75,6 +102,9 @@
             <div><strong id="irregular"></strong>Uneven</div>
           </div>
           <p>Measures table structure, not accuracy or consent.</p>
+          <h3 id="findingsTitle"></h3>
+          <ul id="findings"></ul>
+          <p id="findingsNote"></p>
         </div>
         <p id="unscored"></p>
         <details>

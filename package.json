@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/contract.test.mjs",
+    "test": "node --test tests/contract.test.mjs tests/check.test.mjs",
     "test:integration": "node tests/integration.mjs"
   },
   "dependencies": {
