@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/contract.test.mjs tests/check.test.mjs",
+    "test:network": "node tests/network.mjs",
+    "pretest:integration": "npm run test:network",
     "test:integration": "node tests/integration.mjs"
   },
   "dependencies": {

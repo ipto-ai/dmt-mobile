@@ -1,8 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { contribution } from "../app/network.js";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+
+test("standalone contribution uses only a fixed modality and a positive count", () => {
+  const profile = { name: "private.txt", hash: "private", contact: "private" };
+  for (const [type, modality] of [
+    ["Audio", "speech"],
+    ["Photo", "image"],
+    ["Video", "video"],
+    ["Text", "text"],
+    ["File", "other"],
+    ["__proto__", "other"],
+    ["video&name=secret", "other"],
+  ]) {
+    assert.deepEqual(contribution({ ...profile, type, count: 42 }), { modality, volume: 1 });
+  }
+  const table = { ...profile, scores: [100, 100, 100] };
+  assert.deepEqual(contribution({ ...table, count: 42 }), { modality: "tabular", volume: 42 });
+  for (const count of ["42&name=secret", NaN, Infinity, 0, -1, 1.5, 2 ** 53])
+    assert.deepEqual(contribution({ ...table, count }), { modality: "other", volume: 1 });
+});
+
+test("standalone account access keeps the offline CSP and paired page isolated", () => {
+  const standalone = readFileSync(new URL("../app/index.html", import.meta.url), "utf8");
+  assert.match(standalone, /connect-src 'self'; form-action 'none'; base-uri 'none'/);
+  assert.doesNotMatch(standalone, /(?:src|href)="https?:\/\/network\.ipto\.ai/i);
+  assert.doesNotMatch(html, /network\.ipto\.ai/);
+});
 
 // Parse a tag's attributes into a Map so checks do not depend on attribute
 // order, quoting style or spacing. Names are lower-cased; values are kept.

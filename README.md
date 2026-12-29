@@ -26,6 +26,16 @@ If you have permission to train on a labeled dataset, keep the original file and
 
 <br clear="right">
 
+## Optional IPTO Network contribution
+
+Open **IPTO Network · optional** in the standalone app. **Open supplier site without metadata** opens `https://network.ipto.ai/contribute` in your browser. Sign in there or use your supplier invite. If you need access, ask your organization for an invite. The app never receives your credentials or saves an account connection.
+
+1. Check a file or note. You can review the preview offline. A scored CSV shows `tabular` and its row count. Other items show `image`, `video`, `speech` (audio), `text` or `other` and a count of one.
+2. If you’re authorized to share those two values, check the permission box and tap **Continue with these values** while online. The browser opens the supplier page with a fragment such as `#modality=tabular&volume=42`. The website can read it and browser history may retain it. Files, names, notes, fingerprints, contacts and local offer fields stay out of the link.
+3. Review the details and your organization on the website before saving a draft. Opening the page doesn’t publish a listing or grant access. Close the preview or change the item to reset permission. **Clear** cannot remove browser history or sign you out of the website.
+
+Checking files and pairing with a desktop remain independent of the supplier site. To test the handoff locally with Chrome after building, run `npm run test:network`. The test intercepts browser navigation and needs no live account.
+
 ## Field exercise from The Data Merchants
 
 An invoice reminder has a new reference number. What would convince you the supplier has already been paid? [Chapter 9 of *The Data Merchants*](https://github.com/ipto-ai/the-data-merchants#try-chapter-9-with-the-tools) follows an accountant's example from the contributor to the lab.

@@ -1,5 +1,6 @@
 import { assess, licenses, matches, offer } from "@ipto-ai/dmt-profile";
 import { check, readTable } from "./check.js";
+import { contribution } from "./network.js";
 import sample from "./observations.csv";
 import stones from "./stones.csv";
 
@@ -18,6 +19,10 @@ function invalidate() {
   revision++;
   verification++;
   selected = profile = null;
+  resetPermission();
+  $("contribution").hidden = true;
+  $("networkHint").hidden = false;
+  $("preview").textContent = "";
   $("result").hidden = true;
   $("draft").reset();
   $("listing").value = "";
@@ -107,6 +112,11 @@ async function inspect(file, saveCopy) {
     }
     $("save").hidden = !saveCopy;
     $("result").hidden = false;
+    const { modality, volume } = contribution(p);
+    const unit = modality === "tabular" ? (volume === 1 ? "row" : "rows") : "item";
+    $("preview").textContent = `Modality: ${modality} · Volume: ${volume} ${unit}`;
+    $("networkHint").hidden = true;
+    $("contribution").hidden = false;
     message("status", "");
   } catch (e) {
     if (version === revision) message("status", e.message, true);
@@ -230,6 +240,32 @@ $("draft").onsubmit = (e) => {
       true,
     );
   }
+};
+
+const supplierSite = "https://network.ipto.ai/contribute";
+function resetPermission() {
+  $("permission").checked = false;
+  $("contribute").disabled = true;
+}
+$("network").ontoggle = () => {
+  if (!$("network").open) resetPermission();
+};
+$("account").onclick = () => {
+  resetPermission();
+  window.open(supplierSite, "_blank", "noopener,noreferrer");
+};
+$("permission").onchange = () => {
+  $("contribute").disabled = !$("permission").checked;
+};
+$("contribute").onclick = () => {
+  if (!profile || !$("permission").checked || !$("network").open) return;
+  const { modality, volume } = contribution(profile);
+  resetPermission();
+  window.open(
+    `${supplierSite}#modality=${modality}&volume=${volume}`,
+    "_blank",
+    "noopener,noreferrer",
+  );
 };
 
 if ("serviceWorker" in navigator) {

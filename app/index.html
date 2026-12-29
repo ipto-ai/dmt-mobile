@@ -57,7 +57,7 @@
           <h1>My workspace</h1>
           <button id="clear" class="quiet">Clear</button>
         </div>
-        <p>Check a file or write a note. Your data stays on this device.</p>
+        <p>Check a file or write a note. The contents stay on this device.</p>
         <div class="switch">
           <button id="fileMode" aria-pressed="true">File</button>
           <button id="noteMode" aria-pressed="false">Note</button>
@@ -158,6 +158,32 @@
         </details>
       </section>
       <footer>
+        <details id="network">
+          <summary>IPTO Network · optional</summary>
+          <p>
+            Sign in or use your supplier invite at network.ipto.ai in your
+            browser. You’ll need internet access. Your account and credentials
+            stay on the website.
+          </p>
+          <button class="secondary" id="account">
+            Open supplier site without metadata
+          </button>
+          <p id="networkHint">Check a file or note to preview a contribution.</p>
+          <div id="contribution" hidden>
+            <h2>Contribution preview</h2>
+            <p id="preview"></p>
+            <p>
+              Only these two values go in the browser link. They may appear in
+              browser history. Files, names, fingerprints and offer details stay
+              here. Review the listing on the website before saving a draft.
+            </p>
+            <label class="check">
+              <input id="permission" type="checkbox" autocomplete="off" />
+              I have permission to share these two values with IPTO Network.
+            </label>
+            <button id="contribute" disabled>Continue with these values</button>
+          </div>
+        </details>
         <details>
           <summary>Install &amp; use offline</summary>
           <p>

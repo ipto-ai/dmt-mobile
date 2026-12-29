@@ -122,6 +122,15 @@ button {
   font-weight: 650;
   border: 0;
 }
+button:disabled {
+  background: #dddfea;
+  color: #535973;
+  cursor: default;
+}
+#preview {
+  color: #1a2140;
+  font-weight: 650;
+}
 button.secondary {
   background: #eeeaff;
   color: #4c36bd;
