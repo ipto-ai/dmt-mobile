@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- List what is worth checking under the score, such as zeros that may be missing readings, stand-in values and possible personal details. Includes a made-up file that scores 100 and is still wrong.
+- Show a title, description and image when someone shares the app's link.
 - Updated the walkthrough linking phone delivery to independent verification and training. The hosted app follows tested main commits and can differ from a release archive.
 
 ## [v0.2.0-alpha.1](https://github.com/ipto-ai/dmt-mobile/releases/tag/v0.2.0-alpha.1) — 2026-12-26

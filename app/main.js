@@ -1,5 +1,7 @@
 import { assess, licenses, matches, offer } from "@ipto-ai/dmt-profile";
+import { check, readTable } from "./check.js";
 import sample from "./observations.csv";
+import stones from "./stones.csv";
 
 const $ = (id) => document.getElementById(id);
 let selected, profile;
@@ -34,6 +36,9 @@ function invalidate() {
     "score",
     "shape",
     "unscored",
+    "findingsTitle",
+    "findings",
+    "findingsNote",
   ])
     $(id).textContent = "";
 }
@@ -47,6 +52,34 @@ function mode(note) {
   $("fileMode").setAttribute("aria-pressed", String(!note));
 }
 
+// Column names come from the file: drop control characters and shorten them.
+function plain(text) {
+  const letters = [...text.replace(/\p{C}+|\s+/gu, " ").trim()];
+  return letters.length > 60 ? `${letters.slice(0, 59).join("")}…` : letters.join("");
+}
+
+function showFindings(findings) {
+  const shown = findings.slice(0, 8);
+  $("findingsTitle").textContent = findings.length
+    ? `Worth checking (${findings.length})`
+    : "Worth checking";
+  $("findings").replaceChildren(
+    ...shown.map(({ column, title, why }) => {
+      const item = document.createElement("li");
+      const what = document.createElement("strong");
+      what.textContent =
+        column === undefined ? title : `“${plain(column)}” ${title}`;
+      item.append(what, why);
+      return item;
+    }),
+  );
+  $("findingsNote").textContent = findings.length
+    ? findings.length > shown.length
+      ? `${findings.length - shown.length} more not shown.`
+      : ""
+    : "dmt’s checks found nothing else. They can’t tell whether values are true.";
+}
+
 async function inspect(file, saveCopy) {
   invalidate();
   if (!file) return;
@@ -54,6 +87,7 @@ async function inspect(file, saveCopy) {
   message("status", "Checking on this device…");
   try {
     const p = await assess(file);
+    const { findings } = p.scores ? check(await readTable(file)) : {};
     if (version !== revision) return;
     selected = file;
     profile = p;
@@ -66,6 +100,7 @@ async function inspect(file, saveCopy) {
       $("shape").textContent = `${p.count} rows · ${p.columns} columns`;
       for (const k of ["missing", "duplicates", "irregular"])
         $(k).textContent = p[k];
+      showFindings(findings);
     } else {
       $("unscored").textContent =
         "Fingerprint only. Scoring applies to CSV files up to 8 MiB.";
@@ -93,6 +128,10 @@ $("file").onchange = () => inspect($("file").files[0], false);
 $("sample").onclick = () => {
   $("file").value = "";
   inspect(new File([sample], "observations.csv", { type: "text/csv" }), true);
+};
+$("stones").onclick = () => {
+  $("file").value = "";
+  inspect(new File([stones], "made-up-stones.csv", { type: "text/csv" }), true);
 };
 $("note").oninput = invalidate;
 $("prepare").onclick = () => {

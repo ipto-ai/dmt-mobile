@@ -13,6 +13,8 @@ const files = [
 ];
 for (const file of files) await copyFile(`app/${file}`, `dist/${file}`);
 await copyFile("mark.svg", "dist/mark.svg");
+// Only for link previews, so it stays out of the offline cache.
+await copyFile("app/preview.png", "dist/preview.png");
 await build({
   entryPoints: ["app/main.js"],
   bundle: true,
